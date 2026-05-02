@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge Graph"
+  short_description: "Manage source-grounded project knowledge graphs"
+  default_prompt: "Use $knowledge-graph to initialize, update, query, or validate the project knowledge graph."

@@ -1,12 +1,26 @@
 # Obsidian Flavored Markdown Reference
 
-知识图谱使用 Obsidian Flavored Markdown（OFM）编写。OFM 扩展了 CommonMark 和 GFM，增加了 frontmatter、wikilinks、embeds、callouts、tags、Mermaid 图表等语法。
+The knowledge graph uses Obsidian Flavored Markdown (OFM). OFM extends CommonMark and GFM with frontmatter, wikilinks, embeds, callouts, tags, Mermaid diagrams, and related syntax.
+
+## Contents
+
+- Frontmatter (Properties)
+- Wikilinks
+- Embeds
+- Callouts
+- Tags
+- Mermaid diagrams
+- Comments
+- Highlighting
+- Math
+- Footnotes
+- Full example
 
 ---
 
 ## Frontmatter (Properties)
 
-每个知识图谱笔记的顶部必须有 YAML frontmatter：
+Every knowledge graph note must start with YAML frontmatter:
 
 ```yaml
 ---
@@ -21,116 +35,120 @@ aliases:
 ---
 ```
 
-常用属性：
-- `title` — 笔记标题，用于索引和搜索
-- `description` — 一句话描述，用于快速了解笔记内容
-- `date` — 创建或最后更新日期（ISO 8601）
-- `tags` — 标签数组，用于分类和过滤
-- `aliases` — 别名数组，wikilink 建议时会匹配
-- `status` — ADR 专用（Accepted / Proposed / Deprecated）
+Common properties:
+
+- `title`: note title used for indexing and search.
+- `description`: one-line summary for quick scanning.
+- `date`: creation or last update date in ISO 8601 format.
+- `tags`: tag array used for categorization and filtering.
+- `aliases`: alternate names that should resolve during wikilink suggestions.
+- `status`: decision-record status such as Accepted, Proposed, or Deprecated.
 
 ---
 
 ## Wikilinks
 
-用于知识图谱笔记之间的内部链接。Obsidian 自动追踪重命名。
+Use wikilinks for internal links between knowledge graph notes. Obsidian can track renamed linked notes.
 
 ```markdown
-[[Note Name]]                          链接到笔记
-[[Note Name|Display Text]]             自定义显示文本
-[[Note Name#Heading]]                  链接到标题
-[[Note Name#^block-id]]                链接到段落块
-[[#Heading in same note]]              同笔记内标题链接
+[[Note Name]]                          Link to a note
+[[Note Name|Display Text]]             Link with custom display text
+[[Note Name#Heading]]                  Link to a heading
+[[Note Name#^block-id]]                Link to a paragraph block
+[[#Heading in same note]]              Link to a heading in the same note
 ```
 
-定义段落块 ID：
+Define paragraph block IDs:
 
 ```markdown
 This paragraph can be linked to. ^my-block-id
 ```
 
-> 知识图谱约定：使用 `[[category/note-name]]` 格式，如 `[[02-modules/llm-provider]]`。
+Knowledge graph convention: use `[[category/note-name]]`, for example `[[02-modules/llm-provider]]`.
 
 ---
 
 ## Embeds
 
-前缀 `!` 可将引用内容内联嵌入：
+Prefix a reference with `!` to embed content inline:
 
 ```markdown
-![[Note Name]]                         嵌入完整笔记
-![[Note Name#Heading]]                 嵌入章节
-![[image.png]]                         嵌入图片
-![[image.png|300]]                     嵌入图片并指定宽度
+![[Note Name]]                         Embed a full note
+![[Note Name#Heading]]                 Embed a section
+![[image.png]]                         Embed an image
+![[image.png|300]]                     Embed an image with width
 ```
 
 ---
 
 ## Callouts
 
-用于高亮重要信息，支持多种类型和自定义标题。
+Use callouts to highlight important information. Callouts support types, custom titles, and collapsed state.
 
 ```markdown
 > [!note]
-> 基本 callout。
+> Basic callout.
 
-> [!warning] 自定义标题
-> 带自定义标题的 callout。
+> [!warning] Custom title
+> Callout with a custom title.
 
-> [!faq]- 默认折叠
-> 可折叠 callout（- 折叠，+ 展开）。
+> [!faq]- Collapsed by default
+> Collapsible callout (`-` collapsed, `+` expanded).
 ```
 
-常用类型：
-- `note` — 补充说明
-- `tip` — 提示、最佳实践
-- `warning` — 警告、风险
-- `danger` — 危险、严重问题
-- `success` — 成功、已解决
-- `info` — 客观信息
-- `important` — 重要约束
-- `example` — 示例
-- `quote` — 引用
-- `bug` — Bug 描述
-- `question` — 问题
-- `abstract` — 摘要
-- `todo` — 待办
+Common types:
+
+- `note`: supplemental information.
+- `tip`: tips, best practices, and shortcuts.
+- `warning`: warnings and risks.
+- `danger`: severe risks or high-impact issues.
+- `success`: resolved issues and positive outcomes.
+- `info`: objective information.
+- `important`: critical constraints.
+- `example`: examples.
+- `quote`: quotes or excerpts.
+- `bug`: bug descriptions.
+- `question`: open questions.
+- `abstract`: summaries and overviews.
+- `todo`: action items.
 
 ---
 
 ## Tags
 
-行内标签：
+Inline tags:
 
 ```markdown
-#tag                    行内标签
-#nested/tag             层级标签
+#tag                    Inline tag
+#nested/tag             Nested tag
 ```
 
-标签规则：可包含字母、数字（不能为首字符）、下划线、连字符、斜杠。也可在 frontmatter 的 `tags` 属性中定义。
+Tag rules: tags may contain letters, numbers (not as the first character), underscores, hyphens, and slashes. Tags may also be declared in frontmatter under `tags`.
 
 ---
 
-## Mermaid 图表
+## Mermaid Diagrams
 
-用 Mermaid.js 语法绘制图表，替代 ASCII art：
+Use Mermaid.js diagrams instead of ASCII art:
 
-```markdown
+````markdown
 ```mermaid
 graph TD
     A[Start] --> B{Decision}
     B -->|Yes| C[Do this]
     B -->|No| D[Do that]
 ```
-```
+````
 
-支持的图表类型：
-- `graph` / `flowchart` — 流程图
-- `sequenceDiagram` — 时序图
-- `stateDiagram` — 状态图
-- `gantt` — 甘特图
+Supported diagram types:
 
-链接 Mermaid 节点到 Obsidian 笔记：
+- `graph` / `flowchart`: flowcharts.
+- `sequenceDiagram`: sequence diagrams.
+- `stateDiagram`: state diagrams.
+- `gantt`: Gantt charts.
+
+Link Mermaid nodes to Obsidian notes:
+
 ```mermaid
 graph TD
     A["[[Note A]]"] --> B["[[Note B]]"]
@@ -151,15 +169,15 @@ This entire block is hidden in reading view.
 
 ---
 
-## 高亮
+## Highlighting
 
 ```markdown
-==Highlighted text==                   高亮语法
+==Highlighted text==                   Highlight syntax
 ```
 
 ---
 
-## 数学公式 (LaTeX)
+## Math (LaTeX)
 
 ```markdown
 Inline: $e^{i\pi} + 1 = 0$
@@ -172,7 +190,7 @@ $$
 
 ---
 
-## 脚注
+## Footnotes
 
 ```markdown
 Text with a footnote[^1].
@@ -184,7 +202,7 @@ Inline footnote.^[This is inline.]
 
 ---
 
-## 完整示例
+## Full Example
 
 ```markdown
 ---
@@ -198,33 +216,33 @@ status: in-progress
 
 # Project Alpha
 
-> [!important] 关键截止日期
-> 第一个里程碑截止日期是 ==1月30日==。
+> [!important] Key deadline
+> The first milestone deadline is ==January 30==.
 
-## 任务
+## Tasks
 
-- [x] 初始规划
-- [ ] 开发阶段
-  - [ ] 后端实现
-  - [ ] 前端设计
+- [x] Initial planning
+- [ ] Development phase
+  - [ ] Backend implementation
+  - [ ] Frontend design
 
-## 笔记
+## Notes
 
-该算法使用 $O(n \log n)$ 排序。详见 [[Algorithm Notes#Sorting]]。
+The algorithm uses $O(n \log n)$ sorting. See [[Algorithm Notes#Sorting]].
 
 ```mermaid
 graph TD
-  A["需求分析"] --> B["设计"]
-  B --> C["实现"]
-  C --> D["测试"]
+  A["Requirements analysis"] --> B["Design"]
+  B --> C["Implementation"]
+  C --> D["Testing"]
 ```
 
-已在 [[Meeting Notes 2024-01-10#Decisions]] 中评审。
+Reviewed in [[Meeting Notes 2024-01-10#Decisions]].
 ```
 
 ---
 
-## 参考
+## References
 
 - [Obsidian Flavored Markdown](https://help.obsidian.md/obsidian-flavored-markdown)
 - [Internal links](https://help.obsidian.md/links)

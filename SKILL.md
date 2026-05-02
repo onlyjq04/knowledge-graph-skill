@@ -1,180 +1,126 @@
 ---
 name: knowledge-graph
-description: Manage, query, and validate structured knowledge graphs stored in a `knowledge/` directory. Use this skill whenever the user mentions knowledge graph, knowledge base, project docs, technical documentation, architecture docs, ADR, information archiving, note organization, document management, Obsidian notes, or wants to initialize, update, query, or audit notes under `knowledge/`. Also trigger when the user asks about system architecture, module documentation, flow documentation, API contracts, deployment docs, known issues, organizational policies, legal cases, research notes, personal knowledge management, or any structured documentation in a project that uses a knowledge graph. Always use this skill before implementing non-trivial changes if a `knowledge/` directory exists.
+description: "Create, update, query, and validate project knowledge graphs stored under `knowledge/` using Obsidian-flavored Markdown. Use when the user mentions knowledge graph, knowledge base, project docs, architecture docs, ADRs, Obsidian notes, note organization, docs health checks, broken links, stale docs, or asks to initialize, sync, query, or audit structured project documentation. Use proactively when a workspace contains a `knowledge/` directory: search it before answering project-context questions, making substantial code or design changes, reviewing changes, or updating documentation."
 ---
 
-# Knowledge Graph Skill
+# Knowledge Graph
 
-Manage a project's knowledge graph under `knowledge/` — a structured, interconnected documentation system using **Obsidian-flavored Markdown** with wikilinks, callouts, frontmatter properties, tags, and Mermaid diagrams.
+Manage a source-grounded project knowledge graph under `knowledge/`. Keep the graph useful for both Codex and Obsidian: concise notes, YAML frontmatter, wikilinks, callouts, Mermaid diagrams, and clear references back to source files or documents.
 
-This skill adapts to any project type: **software projects** (codebases), **administrative/organizational** (policies, procedures), **legal** (cases, contracts), **research** (papers, data), **personal** (notes, journals), or **general** (mixed content).
+## Resource Map
 
-## Why Obsidian Format
+Load only the reference needed for the current operation:
 
-The knowledge graph is designed to be opened in Obsidian (or any Obsidian-compatible tool). Obsidian-specific syntax adds structure and discoverability:
-- **Frontmatter properties** — machine-readable metadata (title, tags, aliases, date)
-- **Wikilinks** — `[[category/note-name]]` for internal graph navigation
-- **Callouts** — `> [!note]` / `> [!warning]` / `> [!success]` for visually distinct information blocks
-- **Tags** — `#tag` or frontmatter `tags` for filtering and search
-- **Mermaid diagrams** — Flowcharts, sequence diagrams, and architecture graphs
-- **Embeds** — `![[image.png]]` to inline referenced content
+- `references/project-types.md`: project type detection, directory structures, and section name mappings.
+- `references/note-templates.md`: note templates, decision record templates, and examples.
+- `references/obsidian-syntax.md`: Obsidian-flavored Markdown syntax for wikilinks, embeds, callouts, tags, frontmatter, and Mermaid.
 
-Read `references/obsidian-syntax.md` for the full syntax reference.
-Read `references/project-types.md` for project type detection rules and type-specific conventions.
+## Proactive Graph Lookup
 
-## Project Type Adaptation
+When working in a workspace that contains `knowledge/`, search the graph before answering project-context questions or making substantial edits.
 
-The skill automatically detects the project type from the workspace context (file types, directory names, existing documents). It then selects the appropriate directory structure, field names, and templates.
+1. List graph files with `rg --files knowledge`.
+2. Read `knowledge/00-index.md` first.
+3. Read notes whose filenames, headings, tags, aliases, or source references match the task.
+4. Follow wikilinks from the most relevant notes.
+5. Verify important claims against the referenced source material before relying on them.
+6. Mention stale, missing, or contradictory notes in the response or update them when the user asked for documentation changes.
 
-| Detected Type | Typical Context | Directory Structure |
-|---|---|---|
-| **Software** | `package.json`, `.git`, code files | `01-system/02-modules/03-flows/04-api/05-deployment/06-issues/07-decisions/` |
-| **Administrative** | `.docx`, `.pdf`, org docs | `01-overview/02-departments/03-processes/04-policies/05-contacts/06-issues/07-decisions/` |
-| **Legal** | Contracts, case files, legal terms | `01-overview/02-cases/03-clauses/04-contracts/05-regulations/06-issues/07-decisions/` |
-| **Research** | Datasets, papers, notebooks | `01-overview/02-topics/03-methods/04-data/05-findings/06-issues/07-decisions/` |
-| **Personal** | Markdown notes, journals | `01-overview/02-projects/03-areas/04-resources/05-notes/06-issues/07-decisions/` |
-| **General** | Mixed or ambiguous content | `01-overview/02-topics/03-processes/04-references/05-assets/06-issues/07-decisions/` |
+## Operating Rules
 
-If the user explicitly states the project type, use that instead of auto-detection.
+- Verify claims against source material before writing them. Source material may be code, documentation, data files, legal materials, research artifacts, or existing notes.
+- Treat existing `knowledge/` contents as user-owned. Preserve established directory names, note names, frontmatter conventions, and link style unless the user asks for a migration.
+- Prefer topic-level and flow-level notes over one note per source file.
+- Keep every note concise and scannable. Use tables and Mermaid diagrams when they reduce ambiguity.
+- Maintain `knowledge/00-index.md` as the navigation source of truth.
+- Use Obsidian wikilinks in the form `[[category/note-name]]` for internal graph links.
+- Use the current local date for `date`, `last_verified`, and update log entries.
+- If source material and existing notes disagree, trust source material and flag the stale note.
+- If evidence is missing, state that it is unverified and list the exact source needed.
 
-Read `references/project-types.md` for full detection rules and per-type field name mappings.
+## Detect Project Type
 
-## Core Operations
+Use the user's stated project type when provided. Otherwise inspect the workspace and select the strongest match from `references/project-types.md`: software, administrative, legal, research, personal, or general.
 
-This skill supports four operations. Determine which one the user needs based on their request:
+For an existing graph, prefer the graph's current structure over a template. Read `knowledge/00-index.md` and list directories under `knowledge/` before creating or moving notes.
 
-| Operation | User Intent | Command Equivalent |
-|---|---|---|
-| **Init** | "初始化知识图谱" / "create knowledge graph" / "set up project docs" / "整理我的笔记" | `kg-init` |
-| **Update** | "更新知识图谱" / "docs are stale" / "code changed, update docs" / "文件变了更新文档" | `kg-update` |
-| **Query** | "查一下知识图谱" / "what does X do" / "how does Y work" / "给我讲一下 Z" | `kg-query` |
-| **Validate** | "检查知识图谱" / "docs health check" / "broken links" / "audit knowledge" | `kg-validate` |
+## Initialize
 
-## Init — Initialize or Refresh
+Use this flow when the user asks to create, initialize, rebuild, or organize a knowledge graph.
 
-When creating or rebuilding the knowledge graph from scratch:
+1. Detect project type.
+2. Read high-signal source context such as README files, package or build manifests, architecture docs, policy documents, data dictionaries, existing notes, and user-provided materials.
+3. Create `knowledge/` and the type-appropriate directories from `references/project-types.md`, unless an existing structure is already present.
+4. Create high-value notes from `references/note-templates.md`.
+5. Create or update `knowledge/00-index.md` with categories, note links, short descriptions, and coverage gaps.
+6. Cross-link related notes with wikilinks.
+7. Add YAML frontmatter to every note with at least `title`, `description`, `date`, and `tags`.
+8. Add required note sections: Purpose, References or type-specific source section, Related Notes, Key Facts or type-specific equivalent, Open Questions or type-specific equivalent, Update Log, and `last_verified`.
 
-1. **Detect project type**: Scan the workspace for signals (see `references/project-types.md` for detection rules). If the user states a type explicitly, use that.
-2. **Read existing context**: `package.json`, `README`, `CLAUDE.md`, project instructions, or any organizational docs. Also read existing `knowledge/` notes if present.
-3. **Select directory structure**: Use the structure for the detected project type (see Project Type Adaptation table above).
-4. **Create the directory structure** under `knowledge/`.
-5. **Create high-value notes** following the templates in `references/note-templates.md`:
-   - Select the template matching the detected project type
-   - Software: system overview, components, processes, interfaces, operations, issues, decision records
-   - Administrative: overview, departments, processes, policies, contacts, issues, decisions
-   - Legal: overview, cases, clauses, contracts, regulations, issues, decisions
-   - Research: overview, topics, methods, data, findings, issues, decisions
-   - Personal: overview, projects, areas, resources, notes, issues, decisions
-   - General: overview, topics, processes, references, assets, issues, decisions
-6. **Write `00-index.md`** as the master navigation page with a quick reference table.
-7. **Cross-link everything** using Obsidian wikilinks: `[[category/note-name]]`.
-8. **Add Obsidian frontmatter** to every note (title, description, date, tags, aliases).
-9. **Use Mermaid diagrams** instead of ASCII art for architecture and flow diagrams.
-10. **Use callouts** (`> [!note]`, `> [!warning]`, `> [!success]`) for important blocks.
-11. **Verify claims against source material.** Do not guess. Source material may be code, documents, data, or any project files.
+Return the detected project type, notes created, notes updated, coverage gaps, and items needing human review.
 
-Rules:
-- **Respect existing directories**: If `knowledge/` already exists, detect and use its actual directory names. Never rename or recreate directories to match a template.
-- Do not create one note per source file. Prefer topic-level and flow-level notes.
-- Every note must have: Purpose, References (or type-specific equivalent), Related Notes, Key Facts (or type-specific equivalent), Open Questions (or type-specific equivalent), Update Log, last_verified.
-- Every note must have **YAML frontmatter** with at least `title`, `description`, `date`, `tags`.
-- Keep notes concise. Use tables and Mermaid diagrams.
-- Read `references/note-templates.md` for full templates.
-- Read `references/obsidian-syntax.md` for Obsidian syntax reference.
-- Read `references/project-types.md` for project type conventions.
+## Update
 
-Output: detected project type, list of notes created, notes updated, coverage gaps, and areas needing human review.
+Use this flow when the user asks to sync documentation after project changes, stale docs, or changed files.
 
-## Update — After Changes
+1. Identify changed paths from the user's request or from git diff. Include staged and unstaged changes when using git.
+2. Read `knowledge/00-index.md` and notes whose source references match changed paths.
+3. Classify impact:
+   - Patch: typo, comment, or test-only change. Update `last_verified` when the note still matches reality.
+   - Minor: refactor, helper, config, procedure, or policy detail change. Update affected content and `last_verified`.
+   - Major: behavior, architecture, API, policy, case strategy, research method, or data model change. Update affected notes, links, index entries, and create a decision record when a durable decision was made.
+4. Update only affected notes and dependent notes.
+5. Add an update log row: `| YYYY-MM-DD | Change summary | Severity - scope |`.
+6. Update `knowledge/00-index.md` for new, renamed, deprecated, or removed notes.
+7. Flag references to deleted or renamed source files.
 
-When files have changed and the knowledge graph needs to stay in sync:
+Return the changed path to note mapping, impact classification, files updated, stale notes found, and new decision records.
 
-1. **Detect project type** (if not already known from Init).
-2. **Identify changes** using the best available method:
-   - If the project has git: `git diff` (staged + unstaged) to identify changed paths
-   - If no git: compare file modification times, or accept the user's explicit change list
-   - If the user says "文件有变化" without specifics, ask for the changed files or scan for recently modified files
-3. **Map changes to notes** using the references listed in each note.
-4. **Assess severity**:
-   - **Patch**: typo, comment, test-only → update `last_verified` only
-   - **Minor**: internal refactor, new helper, config tweak, policy update → update content + `last_verified`
-   - **Major**: new module, API change, behavior change, new policy, architectural shift, new case → full update + cross-link review + possible new Decision Record
-5. **Update each affected note**:
-   - Update content to reflect new reality
-   - Update `last_verified` to today's date
-   - Add Update Log entry: `| YYYY-MM-DD | Brief change description | Severity — scope |`
-   - Review and update Related Notes, Key Facts/Open Questions
-   - Ensure frontmatter `date` is current; update `tags` if the note's nature changed
-6. **Impact analysis**: Does this change affect other topics, flows, or contracts? Update those notes too even if their source files didn't change.
-7. **Sync `00-index.md`**: add new notes, remove deleted ones, reorganize categories.
-8. **Stale note detection**: flag notes referencing deleted/renamed source paths or documents.
+## Query
 
-Rules:
-- Only update notes related to changed references and their dependents.
-- If a change introduces a new architectural or strategic decision, create a Decision Record under `knowledge/07-decisions/`.
-- If a topic/concept is removed, don't delete immediately — mark deprecated or move to archive section.
-- Maintain Obsidian formatting: frontmatter, wikilinks, callouts, Mermaid diagrams.
-- Read `references/project-types.md` for per-type field names and update conventions.
+Use this flow when the user asks what something is, how a system works, why a decision was made, or wants context before acting.
 
-Output: changed paths → notes mapping, severity assessment, updated notes, new cross-links, stale notes detected, new Decision Records created.
+1. Read `knowledge/00-index.md`.
+2. Read relevant notes and follow their wikilinks when needed.
+3. Verify important claims against referenced source files.
+4. Read decision records and known issues for constraints.
+5. Do not modify files.
 
-## Query — Context Research
+Return:
 
-When the user asks about any topic, module, flow, or needs context before taking action:
+- Relevant knowledge notes with High, Medium, or Low relevance.
+- Relevant source references.
+- Constraints and risks.
+- Open questions.
+- Recommended path with confidence labels: Confirmed, Inferred, or Speculative.
+- Knowledge gaps and the exact files or notes that should be added or refreshed.
 
-1. **Read `knowledge/00-index.md`** first to identify relevant categories and notes.
-2. **Read relevant knowledge notes** — follow wikilinks from the index.
-3. **Read source material** to verify claims found in notes. Source material may be code, documents, data, legal texts, or any referenced files. Notes are authoritative only when verified.
-4. **Check Decision Records and known issues** for constraints and risks.
+## Validate
 
-Return structured findings:
-1. **Relevant Knowledge Notes** — with relevance score (High/Medium/Low)
-2. **Relevant References** — specific files, documents, or data ranges where applicable
-3. **Constraints** — what must or must not be done
-4. **Open Questions** — applicable concerns with mitigation suggestions
-5. **Recommended Path** — step-by-step, annotated with confidence:
-   - **[Confirmed]** — directly supported by source material or Decision Record
-   - **[Inferred]** — logically follows from confirmed facts
-   - **[Speculative]** — plausible but needs validation
-6. **Knowledge Gaps** — if the graph lacks context, state what's missing and which source files to read
+Use this flow when the user asks for a health check, audit, broken link scan, or stale note review.
 
-Rules:
-- Do not modify files.
-- Do not invent facts. If unsure, say "未确认" and point to the source file to check.
-- If notes contradict source material, trust the source and flag the stale note.
-- If the query involves a flow or process, trace it end-to-end.
+1. Scan every Markdown file under `knowledge/`.
+2. Verify every wikilink target exists.
+3. Check that `knowledge/00-index.md` matches files on disk.
+4. Check required frontmatter: `title`, `description`, `date`, and `tags`.
+5. Check required sections for each note type.
+6. Flag notes with `last_verified` older than 30 days.
+7. Flag source references that no longer exist.
+8. Flag empty sections.
+9. Check Mermaid blocks when the graph contains diagrams.
+10. Do not modify files unless the user asks for fixes.
 
-## Validate — Health Check
+Return a health report with counts, specific file paths, errors, warnings, and recommended fixes.
 
-When auditing the knowledge graph for structural health:
+## Note Quality Bar
 
-1. **Broken links**: Scan all `.md` files for `[[...]]` wikilinks and verify targets exist.
-2. **Index synchronization**: Ensure `00-index.md` references match actual files on disk.
-3. **Required fields**: Every note must have: Purpose, References (or type-specific equivalent), Related Notes, Key Facts (or type-specific equivalent), Open Questions (or type-specific equivalent), Update Log, last_verified.
-4. **Frontmatter check**: Every note must have YAML frontmatter with at least `title`, `description`, `date`, `tags`.
-5. **Stale notes**: Flag notes with `last_verified` older than 30 days.
-6. **Orphaned references**: Check if referenced files (code, documents, data) still exist in the project.
-7. **Empty sections**: Flag headers with no content.
-8. **Mermaid syntax**: Flag malformed Mermaid blocks (optional).
+Every graph note should answer:
 
-Output a health report with counts, specific issues, and recommendations.
+- What is this topic and why does it exist?
+- What source material supports it?
+- What facts are stable enough to rely on?
+- What related notes should Codex read next?
+- What remains unverified or unresolved?
+- When was it last checked?
 
-Rules:
-- Do not modify files during validation.
-- Be exhaustive — check every `.md` under `knowledge/`.
-- Distinguish errors (broken links, missing fields) from warnings (stale dates).
-
-## General Rules
-
-1. Prefer topic-level and flow-level notes over file-level notes.
-2. Use Obsidian wikilinks `[[category/note-name]]` for cross-references.
-3. Add YAML frontmatter to every note for metadata and discoverability.
-4. Use Mermaid diagrams for architecture and flow (not ASCII art).
-5. Use callouts (`> [!type]`) for warnings, tips, success blocks, and important notes.
-6. Use tags (`#tag` or frontmatter `tags`) to categorize notes.
-7. Verify claims against source material — never guess.
-8. Keep notes concise. Every paragraph answers a specific question.
-9. Maintain `00-index.md` as the single source of navigation truth.
-10. Read `references/note-templates.md` for the full note and Decision Record templates.
-11. Read `references/obsidian-syntax.md` for the complete Obsidian syntax reference.
-12. Read `references/project-types.md` for project type detection, directory structures, and field name mappings.
+Use decision records for durable choices that explain why one option was chosen over alternatives. Place them under the existing decisions directory or the project type's `07-decisions/` directory.
