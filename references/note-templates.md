@@ -2,6 +2,18 @@
 
 This file provides note templates for all supported project types. The skill auto-selects the appropriate template based on detected project type (see `references/project-types.md` for detection rules).
 
+## Contents
+
+- Universal Standard Note Template
+- Software Project Note Template
+- Administrative Note Template
+- Legal Note Template
+- Research Note Template
+- Personal Note Template
+- General Note Template
+- Decision Record Template
+- Examples
+
 ---
 
 ## Universal Standard Note Template
@@ -23,22 +35,22 @@ aliases:
 
 # Title
 
-> [!note] 一句话概括
-> 这个笔记的核心内容是什么。解决什么问题。
+> [!note] One-line summary
+> State the core idea of this note and the problem it solves.
 
 ---
 
 ## Purpose
 
-为什么存在这个主题/模块/流程/概念。解决什么问题。
+Explain why this topic, module, flow, or concept exists and what problem it solves.
 
 ---
 
 ## References
 
-- `path/to/file` — 这个文件/文档/数据源的职责
-- `path/to/dir/` — 这个目录/库/集合的整体职责
-- `another/file` — 具体功能说明
+- `path/to/file` — Responsibility of this file, document, or data source
+- `path/to/dir/` — Responsibility of this directory, library, or collection
+- `another/file` — Specific functionality notes
 
 > **Software projects**: this section is called **References** and points to code files, configs, or design docs.
 > **Administrative projects**: this section is called **Document Sources** and points to policy docs, forms, spreadsheets.
@@ -50,10 +62,10 @@ aliases:
 
 ## [Content Sections]
 
-根据笔记类型填充内容。可用的内容组织方式：
+Fill content based on the note type. Useful organization patterns:
 
-### 架构图 / 流程图
-用 Mermaid 绘制，不要用 ASCII art：
+### Architecture / Flow Diagram
+Use Mermaid instead of ASCII art:
 
 ```mermaid
 graph TD
@@ -62,19 +74,19 @@ graph TD
   B -->|No| D["Do that"]
 ```
 
-### 类型定义 / 数据结构
+### Type Definitions / Data Structures
 ```ts
 type MyType = {
   field: string;
 };
 ```
 
-### 枚举 / 配置 / 清单
+### Enums / Configuration / Lists
 | Key | Value | Description |
 |---|---|---|
-| `KEY_A` | `value` | 说明 |
+| `KEY_A` | `value` | Description |
 
-### 状态机 / 执行顺序 / 步骤
+### State Machine / Execution Order / Steps
 1. Step one
 2. Step two
 3. Step three
@@ -83,17 +95,17 @@ type MyType = {
 
 ## Related Notes
 
-- [[02-topics/related-topic]] — 关系说明（同级、依赖、引用）
-- [[03-processes/related-process]] — 关系说明（在哪个流程中被使用）
-- [[07-decisions/decision-xxx]] — 关系说明（受哪个决策约束）
+- [[02-topics/related-topic]] — Relationship description: peer, dependency, or reference
+- [[03-processes/related-process]] — Relationship description: process where this is used
+- [[07-decisions/decision-xxx]] — Relationship description: decision that constrains this note
 
 ---
 
 ## Key Facts
 
-1. 关键事实 1：必须始终为真的事实、政策规定、判例要点、研究发现
-2. 关键事实 2：架构约束、标准、原则
-3. 关键事实 3：设计保证、重复模式
+1. Key fact 1: facts, policies, precedents, or findings that must remain true
+2. Key fact 2: architecture constraints, standards, or principles
+3. Key fact 3: design guarantees or repeated patterns
 
 > **Software projects**: this section is called **Key Facts**.
 > **Administrative projects**: this section is called **Policies**.
@@ -105,8 +117,8 @@ type MyType = {
 
 ## Open Questions
 
-- 问题 1：具体描述，以及当前状态
-- 问题 2：具体描述，以及当前状态
+- Question 1: specific description and current status
+- Question 2: specific description and current status
 
 > **Software projects**: this section is called **Open Questions**.
 > **Administrative projects**: this section is called **Open Questions**.
@@ -114,8 +126,8 @@ type MyType = {
 > **Research projects**: this section is called **Limitations**.
 > **Personal projects**: this section is called **Open Questions**.
 
-> [!warning] 高亮重要问题
-> 对于特别重要的问题，使用 callout 块突出显示。
+> [!warning] Important issue
+> Use callouts to highlight especially important issues.
 
 ---
 
@@ -123,8 +135,8 @@ type MyType = {
 
 | Date | Change | Scope |
 |---|---|---|
-| YYYY-MM-DD | 初始创建 | 全量 |
-| YYYY-MM-DD | 更新了 XXX 部分以反映 YYY 变更 | Minor — 仅本笔记 |
+| YYYY-MM-DD | Initial creation | Full |
+| YYYY-MM-DD | Updated section X to reflect change Y | Minor - this note only |
 
 ---
 
@@ -153,28 +165,28 @@ aliases:
 
 # Title
 
-> [!note] 一句话概括
-> 这个组件/流程/概念的核心内容。
+> [!note] One-line summary
+> State the core idea of this component, flow, or concept.
 
 ---
 
 ## Purpose
 
-为什么存在这个组件/流程/概念。解决什么问题。
+Explain why this component, flow, or concept exists and what problem it solves.
 
 ---
 
 ## References
 
-- `path/to/file.ts` — 这个文件的职责
-- `path/to/dir/` — 这个目录的整体职责
-- `another/file.ts` — 具体功能说明
+- `path/to/file.ts` — Responsibility of this file
+- `path/to/dir/` — Responsibility of this directory
+- `another/file.ts` — Specific functionality notes
 
 ---
 
 ## [Content Sections]
 
-### 架构图 / 流程图
+### Architecture / Flow Diagram
 ```mermaid
 graph TD
   A["Start"] --> B{"Decision"}
@@ -182,19 +194,19 @@ graph TD
   B -->|No| D["Do that"]
 ```
 
-### 类型定义
+### Type Definitions
 ```ts
 type MyType = {
   field: string;
 };
 ```
 
-### 枚举 / 配置
+### Enums / Configuration
 | Key | Value | Description |
 |---|---|---|
-| `KEY_A` | `value` | 说明 |
+| `KEY_A` | `value` | Description |
 
-### 状态机 / 执行顺序
+### State Machine / Execution Order
 1. Step one
 2. Step two
 3. Step three
@@ -203,27 +215,27 @@ type MyType = {
 
 ## Related Notes
 
-- [[02-modules/related-module]] — 关系说明（调用方、被调用方、同级依赖）
-- [[03-flows/related-flow]] — 关系说明（该组件在哪个流程中被使用）
-- [[07-decisions/decision-xxx]] — 关系说明（受哪个决策约束）
+- [[02-modules/related-module]] — Relationship description: caller, callee, or peer dependency
+- [[03-flows/related-flow]] — Relationship description: flow where this component is used
+- [[07-decisions/decision-xxx]] — Relationship description: decision that constrains this note
 
 ---
 
 ## Key Facts
 
-1. 关键事实 1：必须始终为真的事实、架构约束、设计保证
-2. 关键事实 2：接口契约、数据不变式
-3. 关键事实 3：性能基线、兼容性承诺
+1. Key fact 1: facts, architecture constraints, or design guarantees that must remain true
+2. Key fact 2: interface contracts or data invariants
+3. Key fact 3: performance baselines or compatibility commitments
 
 ---
 
 ## Open Questions
 
-- 问题 1：具体描述，以及当前状态
-- 问题 2：具体描述，以及当前状态
+- Question 1: specific description and current status
+- Question 2: specific description and current status
 
-> [!warning] 需要关注
-> 对于特别重要的问题，使用 callout 块突出显示。
+> [!warning] Needs attention
+> Use callouts to highlight especially important issues.
 
 ---
 
@@ -231,8 +243,8 @@ type MyType = {
 
 | Date | Change | Scope |
 |---|---|---|
-| YYYY-MM-DD | 初始创建 | 全量 |
-| YYYY-MM-DD | 更新了 XXX 部分以反映 YYY 变更 | Minor — 仅本笔记 |
+| YYYY-MM-DD | Initial creation | Full |
+| YYYY-MM-DD | Updated section X to reflect change Y | Minor - this note only |
 
 ---
 
@@ -259,66 +271,66 @@ aliases:
 
 # Title
 
-> [!note] 一句话概括
-> 这个政策/流程/部门的核心内容。
+> [!note] One-line summary
+> State the core idea of this policy, process, or department.
 
 ---
 
 ## Purpose
 
-为什么存在这个政策/流程/部门。解决什么问题。
+Explain why this policy, process, or department exists and what problem it solves.
 
 ---
 
 ## Document Sources
 
-- `path/to/policy.docx` — 政策文件
-- `path/to/form.pdf` — 表单模板
-- `path/to/spreadsheet.xlsx` — 数据表格
+- `path/to/policy.docx` — Policy document
+- `path/to/form.pdf` — Form template
+- `path/to/spreadsheet.xlsx` — Spreadsheet data
 
 ---
 
 ## [Content Sections]
 
-### 流程图
+### Flow Diagram
 ```mermaid
 graph TD
-  A["申请"] --> B{"审批"}
-  B -->|通过| C["执行"]
-  B -->|拒绝| D["退回"]
+  A["Request"] --> B{"Approval"}
+  B -->|Approved| C["Execute"]
+  B -->|Rejected| D["Return"]
 ```
 
-### 责任矩阵
-| 角色 | 职责 | 审批权限 |
+### Responsibility Matrix
+| Role | Responsibility | Approval Authority |
 |---|---|---|
-| 部门经理 | 初审 | ≤ 5000 元 |
-| 总监 | 复审 | ≤ 50000 元 |
+| Department Manager | Initial review | <= 5000 |
+| Director | Final review | <= 50000 |
 
 ---
 
 ## Related Notes
 
-- [[02-departments/related-dept]] — 关联部门
-- [[03-processes/related-process]] — 上下游流程
-- [[07-decisions/decision-xxx]] — 相关决策记录
+- [[02-departments/related-dept]] — Related department
+- [[03-processes/related-process]] — Upstream or downstream process
+- [[07-decisions/decision-xxx]] — Related decision record
 
 ---
 
 ## Policies
 
-1. 政策规定 1：必须遵守的规则
-2. 政策规定 2：合规要求
-3. 政策规定 3：标准做法
+1. Policy rule 1: mandatory rule
+2. Policy rule 2: compliance requirement
+3. Policy rule 3: standard practice
 
 ---
 
 ## Open Questions
 
-- 问题 1：未解决的流程缺口
-- 问题 2：待审批的变更
+- Question 1: unresolved process gap
+- Question 2: pending approval or change
 
-> [!warning] 需要关注
-> 对于特别重要的问题，使用 callout 块突出显示。
+> [!warning] Needs attention
+> Use callouts to highlight especially important issues.
 
 ---
 
@@ -326,7 +338,7 @@ graph TD
 
 | Date | Change | Scope |
 |---|---|---|
-| YYYY-MM-DD | 初始创建 | 全量 |
+| YYYY-MM-DD | Initial creation | Full |
 
 ---
 
@@ -353,28 +365,28 @@ aliases:
 
 # Title
 
-> [!note] 一句话概括
-> 这个案件/条款/合同的核心内容。
+> [!note] One-line summary
+> State the core idea of this case, clause, or contract.
 
 ---
 
 ## Purpose
 
-为什么记录这个案件/条款/合同。涉及什么法律问题。
+Explain why this case, clause, or contract is recorded and which legal issue it involves.
 
 ---
 
 ## Case Sources
 
-- `path/to/complaint.pdf` — 起诉书/申请书
-- `path/to/contract.pdf` — 相关合同
-- `path/to/correspondence/` — 往来函件
+- `path/to/complaint.pdf` — Complaint or application
+- `path/to/contract.pdf` — Related contract
+- `path/to/correspondence/` — Correspondence
 
 ---
 
 ## [Content Sections]
 
-### 时间线
+### Timeline
 ```mermaid
 gantt
   title Case Timeline
@@ -385,37 +397,37 @@ gantt
   Discovery        :2026-02-01, 30d
 ```
 
-### 当事人
-| 角色 | 名称 | 代表律师 |
+### Parties
+| Role | Name | Counsel |
 |---|---|---|
-| 原告 | Smith | Alice Chen |
-| 被告 | Jones | Bob Wang |
+| Plaintiff | Smith | Alice Chen |
+| Defendant | Jones | Bob Wang |
 
 ---
 
 ## Related Notes
 
-- [[03-clauses/related-clause]] — 相关条款
-- [[05-regulations/applicable-law]] — 适用法律
-- [[07-decisions/decision-xxx]] — 策略决策
+- [[03-clauses/related-clause]] — Related clause
+- [[05-regulations/applicable-law]] — Applicable law
+- [[07-decisions/decision-xxx]] — Strategy decision
 
 ---
 
 ## Precedents
 
-1. 判例要点 1：具有约束力的先例或原则
-2. 判例要点 2：已确立的解释
-3. 判例要点 3：事务所内部策略
+1. Precedent 1: binding precedent or principle
+2. Precedent 2: established interpretation
+3. Precedent 3: internal firm strategy
 
 ---
 
 ## Open Questions
 
-- 争议焦点 1：尚未解决的法律问题
-- 争议焦点 2：策略不确定性
+- Issue 1: unresolved legal question
+- Issue 2: strategic uncertainty
 
-> [!warning] 高风险
-> 对于特别重要的争议，使用 callout 块突出显示。
+> [!warning] High risk
+> Use callouts to highlight especially important disputes.
 
 ---
 
@@ -423,7 +435,7 @@ gantt
 
 | Date | Change | Scope |
 |---|---|---|
-| YYYY-MM-DD | 初始创建 | 全量 |
+| YYYY-MM-DD | Initial creation | Full |
 
 ---
 
@@ -450,67 +462,67 @@ aliases:
 
 # Title
 
-> [!note] 一句话概括
-> 这个课题/方法/数据集的核心内容。
+> [!note] One-line summary
+> State the core idea of this topic, method, or dataset.
 
 ---
 
 ## Purpose
 
-研究什么问题。假设是什么。预期贡献。
+Explain the research question, hypothesis, and expected contribution.
 
 ---
 
 ## Data Sources
 
-- `path/to/dataset.csv` — 数据集
-- `path/to/notebook.ipynb` — 分析 notebook
-- `path/to/paper.pdf` — 参考文献
+- `path/to/dataset.csv` — Dataset
+- `path/to/notebook.ipynb` — Analysis notebook
+- `path/to/paper.pdf` — Reference paper
 
 ---
 
 ## [Content Sections]
 
-### 方法流程
+### Method Flow
 ```mermaid
 graph TD
-  A["数据收集"] --> B["清洗"]
-  B --> C["分析"]
-  C --> D["可视化"]
+  A["Data collection"] --> B["Cleaning"]
+  B --> C["Analysis"]
+  C --> D["Visualization"]
 ```
 
-### 变量定义
-| 变量 | 类型 | 说明 |
+### Variable Definitions
+| Variable | Type | Description |
 |---|---|---|
-| `X` | continuous | 自变量 |
-| `Y` | categorical | 因变量 |
+| `X` | continuous | Independent variable |
+| `Y` | categorical | Dependent variable |
 
 ---
 
 ## Related Notes
 
-- [[02-topics/related-topic]] — 相关课题
-- [[03-methods/related-method]] — 方法论关联
-- [[07-decisions/decision-xxx]] — 研究决策
+- [[02-topics/related-topic]] — Related topic
+- [[03-methods/related-method]] — Related method
+- [[07-decisions/decision-xxx]] — Research decision
 
 ---
 
 ## Findings
 
-1. 研究发现 1：已验证的结论
-2. 研究发现 2：确认的模式
-3. 研究发现 3：可复现的结果
+1. Finding 1: validated conclusion
+2. Finding 2: confirmed pattern
+3. Finding 3: reproducible result
 
 ---
 
 ## Limitations
 
-- 局限 1：方法约束
-- 局限 2：未验证的假设
-- 局限 3：未来工作方向
+- Limitation 1: methodological constraint
+- Limitation 2: unverified assumption
+- Limitation 3: future work
 
-> [!warning] 方法局限
-> 对于影响结论可靠性的局限，使用 callout 块突出显示。
+> [!warning] Method limitation
+> Use callouts for limitations that affect conclusion reliability.
 
 ---
 
@@ -518,7 +530,7 @@ graph TD
 
 | Date | Change | Scope |
 |---|---|---|
-| YYYY-MM-DD | 初始创建 | 全量 |
+| YYYY-MM-DD | Initial creation | Full |
 
 ---
 
@@ -545,64 +557,64 @@ aliases:
 
 # Title
 
-> [!note] 一句话概括
-> 这个项目/领域/资源的核心内容。
+> [!note] One-line summary
+> State the core idea of this project, area, or resource.
 
 ---
 
 ## Purpose
 
-为什么关注这个主题。目标是什么。
+Explain why this topic matters and what the goal is.
 
 ---
 
 ## References
 
-- `path/to/book.pdf` — 书籍
-- `path/to/article.md` — 文章
-- `path/to/course/` — 课程资料
+- `path/to/book.pdf` — Book
+- `path/to/article.md` — Article
+- `path/to/course/` — Course materials
 
 ---
 
 ## [Content Sections]
 
-### 思维导图 / 流程
+### Mind Map / Flow
 ```mermaid
 graph TD
-  A["目标"] --> B["行动 1"]
-  A --> C["行动 2"]
+  A["Goal"] --> B["Action 1"]
+  A --> C["Action 2"]
 ```
 
-### 清单
-- [x] 已完成项
-- [ ] 待办项
+### Checklist
+- [x] Completed item
+- [ ] Todo item
 
 ---
 
 ## Related Notes
 
-- [[02-projects/related-project]] — 关联项目
-- [[03-areas/related-area]] — 关联领域
-- [[07-decisions/decision-xxx]] — 相关决策
+- [[02-projects/related-project]] — Related project
+- [[03-areas/related-area]] — Related area
+- [[07-decisions/decision-xxx]] — Related decision
 
 ---
 
 ## Key Facts
 
-1. 关键事实 1：重要的真相或原则
-2. 关键事实 2：重复出现的模式
-3. 关键事实 3：个人原则或信念
+1. Key fact 1: important truth or principle
+2. Key fact 2: repeated pattern
+3. Key fact 3: personal principle or belief
 
 ---
 
 ## Open Questions
 
-- 问题 1：待解决的事情
-- 问题 2：想学习的内容
-- 问题 3：待做的决定
+- Question 1: item to resolve
+- Question 2: topic to learn
+- Question 3: decision to make
 
-> [!warning] 需要注意
-> 对于特别重要的问题，使用 callout 块突出显示。
+> [!warning] Needs attention
+> Use callouts to highlight especially important issues.
 
 ---
 
@@ -610,7 +622,7 @@ graph TD
 
 | Date | Change | Scope |
 |---|---|---|
-| YYYY-MM-DD | 初始创建 | 全量 |
+| YYYY-MM-DD | Initial creation | Full |
 
 ---
 
@@ -644,38 +656,38 @@ aliases:
 ## Status
 
 > [!success] Accepted
-> 已实施并投入生产。
+> Implemented and deployed to production.
 
 ---
 
 ## Context
 
-什么问题/约束/需求触发了这个决策。
+Describe the problem, constraint, or requirement that triggered this decision.
 
 ---
 
 ## Decision
 
-具体决策内容。
+Describe the decision.
 
-### 理由
+### Rationale
 
-1. 主要理由
-2. 次要理由
+1. Primary rationale
+2. Secondary rationale
 
 ---
 
 ## Alternatives Considered
 
-### 方案 A
+### Option A
 
-- 优点：...
-- 缺点：...
+- Pros: ...
+- Cons: ...
 
-### 方案 B
+### Option B
 
-- 优点：...
-- 缺点：...
+- Pros: ...
+- Cons: ...
 
 ---
 
@@ -727,38 +739,38 @@ aliases:
 ## Status
 
 > [!success] Accepted
-> 已确认并执行。
+> Confirmed and executed.
 
 ---
 
 ## Context
 
-什么问题/约束/需求触发了这个决策。
+Describe the problem, constraint, or requirement that triggered this decision.
 
 ---
 
 ## Decision
 
-具体决策内容。
+Describe the decision.
 
-### 理由
+### Rationale
 
-1. 主要理由
-2. 次要理由
+1. Primary rationale
+2. Secondary rationale
 
 ---
 
 ## Alternatives Considered
 
-### 方案 A
+### Option A
 
-- 优点：...
-- 缺点：...
+- Pros: ...
+- Cons: ...
 
-### 方案 B
+### Option B
 
-- 优点：...
-- 缺点：...
+- Pros: ...
+- Cons: ...
 
 ---
 
@@ -796,19 +808,19 @@ YYYY-MM-DD
 
 ## Callout Usage Guide
 
-在笔记中恰当使用 callout 增强可读性：
+Use callouts when they improve note readability:
 
-| Callout 类型 | 使用场景 | 示例 |
+| Callout Type | Use Case | Example |
 |---|---|---|
-| `> [!note]` | 补充说明、定义、背景信息 | 一句话概括 |
-| `> [!tip]` | 最佳实践、快捷方式、推荐做法 | 快速参考表格 |
-| `> [!warning]` | 已知风险、潜在问题、需要注意的事项 | 架构风险、流程缺口 |
-| `> [!danger]` | 安全顾虑、高风险操作、严重问题 | 信任边界、法律争议 |
-| `> [!success]` | 已修复的问题、已验证的优化、正面结果 | 缓解措施、决策通过 |
-| `> [!info]` | 客观信息、数据、配置说明 | 环境变量、当事人列表 |
-| `> [!important]` | 关键约束、必须遵守的规则 | 设计原则、政策规定 |
-| `> [!example]` | 具体示例、案例 | 代码示例、合同条款 |
-| `> [!quote]` | 引用、摘录 | 法律条文、论文摘要 |
-| `> [!question]` | 待解答的问题 | 研究假设、争议焦点 |
-| `> [!abstract]` | 摘要、概述 | 文献综述、案件摘要 |
-| `> [!todo]` | 待办事项 | 行动项、后续工作 |
+| `> [!note]` | Supplemental information, definitions, background | One-line summary |
+| `> [!tip]` | Best practices, shortcuts, recommendations | Quick reference table |
+| `> [!warning]` | Known risks, potential issues, items needing attention | Architecture risk, process gap |
+| `> [!danger]` | Security concerns, high-risk operations, severe issues | Trust boundary, legal dispute |
+| `> [!success]` | Fixed issues, verified improvements, positive outcomes | Mitigation, approved decision |
+| `> [!info]` | Objective information, data, configuration notes | Environment variables, party list |
+| `> [!important]` | Critical constraints and mandatory rules | Design principle, policy rule |
+| `> [!example]` | Concrete examples and cases | Code example, contract clause |
+| `> [!quote]` | Quotes and excerpts | Legal text, paper abstract |
+| `> [!question]` | Questions to answer | Research hypothesis, disputed issue |
+| `> [!abstract]` | Summaries and overviews | Literature review, case summary |
+| `> [!todo]` | Action items | Follow-up work |

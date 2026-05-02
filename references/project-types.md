@@ -2,6 +2,15 @@
 
 Knowledge-graph adapts its behavior based on the type of project it manages. This file defines how project type detection works and what structures are recommended for each type.
 
+## Contents
+
+- Type Detection
+- Directory Structure by Type
+- Field Name Mapping
+- Field Descriptions by Type
+- Decision Records
+- Examples
+
 ---
 
 ## Type Detection
@@ -21,7 +30,7 @@ During **Init** and **Update**, the skill auto-detects the project type by scann
 
 ### Override
 
-If the user explicitly states the project type (e.g., "这是法律项目" / "set up an administrative knowledge graph"), use the stated type regardless of auto-detection.
+If the user explicitly states the project type (e.g., "this is a legal project" / "set up an administrative knowledge graph"), use the stated type regardless of auto-detection.
 
 ---
 
@@ -175,7 +184,7 @@ tags:
 
 # Authentication Module
 
-> [!note] 一句话概括
+> [!note] One-line summary
 > JWT cookie-based authentication for the web application.
 
 ---
@@ -243,7 +252,7 @@ tags:
 
 # Employee Onboarding Process
 
-> [!note] 一句话概括
+> [!note] One-line summary
 > Standard procedure for integrating new employees into the organization.
 
 ---
@@ -311,7 +320,7 @@ tags:
 
 # Smith v. Jones Contract Dispute
 
-> [!note] 一句话概括
+> [!note] One-line summary
 > Breach of contract claim regarding the software development agreement dated 2025-08-15.
 
 ---
