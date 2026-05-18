@@ -69,9 +69,9 @@ Use Mermaid instead of ASCII art:
 
 ```mermaid
 graph TD
-  A["Start"] --> B{"Decision"}
-  B -->|Yes| C["Do this"]
-  B -->|No| D["Do that"]
+  A["Start<br/>entry point"] --> B{"Decision"}
+  B -->|Yes| C["Do this<br/>success path"]
+  B -->|No| D["Do that<br/>fallback path"]
 ```
 
 ### Type Definitions / Data Structures
@@ -189,9 +189,9 @@ Explain why this component, flow, or concept exists and what problem it solves.
 ### Architecture / Flow Diagram
 ```mermaid
 graph TD
-  A["Start"] --> B{"Decision"}
-  B -->|Yes| C["Do this"]
-  B -->|No| D["Do that"]
+  A["Start<br/>entry point"] --> B{"Decision"}
+  B -->|Yes| C["Do this<br/>success path"]
+  B -->|No| D["Do that<br/>fallback path"]
 ```
 
 ### Type Definitions

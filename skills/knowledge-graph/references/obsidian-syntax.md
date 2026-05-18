@@ -140,6 +140,29 @@ graph TD
 ```
 ````
 
+For manual line breaks in flowchart node text, use `<br/>` inside a quoted label. Do not use literal `\n` in node labels, because Obsidian can render it as text instead of a line break.
+
+````markdown
+```mermaid
+graph TD
+    A["Long label<br/>Second line"] --> B["Next label"]
+```
+````
+
+For longer labels that should wrap naturally, use Mermaid markdown strings with real line breaks and `htmlLabels: false`:
+
+````markdown
+```mermaid
+---
+config:
+  htmlLabels: false
+---
+graph TD
+    A["`Long label
+    Second line`"] --> B["Next label"]
+```
+````
+
 Supported diagram types:
 
 - `graph` / `flowchart`: flowcharts.
